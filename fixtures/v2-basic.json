@@ -1,0 +1,31 @@
+{
+  "name": "v2-app",
+  "version": "1.0.0",
+  "lockfileVersion": 2,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "v2-app",
+      "version": "1.0.0",
+      "dependencies": { "y": "^1.0.0" }
+    },
+    "node_modules/y": {
+      "version": "1.2.3",
+      "license": "MIT",
+      "dependencies": { "z": "^0.1.0" }
+    },
+    "node_modules/z": {
+      "version": "0.1.0",
+      "license": "MIT"
+    }
+  },
+  "dependencies": {
+    "y": {
+      "version": "1.2.3",
+      "requires": { "z": "^0.1.0" }
+    },
+    "z": {
+      "version": "0.1.0"
+    }
+  }
+}

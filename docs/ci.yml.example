@@ -1,0 +1,49 @@
+# PASSIVE EXAMPLE - this file is intentionally NOT under .github/workflows.
+# Copy it to .github/workflows/ci.yml to activate it.
+#
+# Job 1 runs the LockWhy test suite.
+# Job 2 is a PR guard for a project that uses LockWhy: it fails when a pull
+# request increases the number of duplicated package versions.
+# (Adjust the LOCKWHY path to wherever lockwhy lives in your repository.)
+
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm test
+
+  duplicate-guard:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      LOCKWHY: bin/lockwhy.js
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Compare duplicate counts with the base branch
+        run: |
+          git show "origin/${{ github.base_ref }}:package-lock.json" > /tmp/base-lock.json
+          BASE=$(node "$LOCKWHY" dupes --file /tmp/base-lock.json --json | node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).potentialSavings")
+          HEAD=$(node "$LOCKWHY" dupes --file package-lock.json --json | node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).potentialSavings")
+          echo "duplicates: base=$BASE head=$HEAD"
+          if [ "$HEAD" -gt "$BASE" ]; then
+            echo "This PR adds duplicated package versions."
+            exit 1
+          fi
+      - name: License policy
+        run: node "$LOCKWHY" licenses --file package-lock.json --deny "GPL-3.0,AGPL-3.0"

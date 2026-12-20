@@ -1,0 +1,27 @@
+{
+  "name": "cycle-app",
+  "version": "1.0.0",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "cycle-app",
+      "version": "1.0.0",
+      "dependencies": { "a": "^1.0.0" }
+    },
+    "node_modules/a": {
+      "version": "1.0.0",
+      "license": "MIT",
+      "dependencies": { "b": "^1.0.0" }
+    },
+    "node_modules/b": {
+      "version": "1.0.0",
+      "license": "MIT",
+      "dependencies": { "a": "^1.0.0", "c": "^1.0.0" }
+    },
+    "node_modules/c": {
+      "version": "1.0.0",
+      "license": "MIT"
+    }
+  }
+}

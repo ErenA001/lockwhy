@@ -1,0 +1,22 @@
+{
+  "name": "lockwhy",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI that explains why a package is in your package-lock.json: dependency paths, duplicate versions, cycles and license summary.",
+  "type": "module",
+  "bin": {
+    "lockwhy": "bin/lockwhy.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "npm",
+    "package-lock",
+    "dependency-graph",
+    "cli"
+  ],
+  "license": "MIT"
+}

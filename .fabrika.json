@@ -1,0 +1,38 @@
+{
+  "name": "lockwhy",
+  "title": "LockWhy: package-lock.json Bağımlılık Grafiği Analizcisi (Neden Kurulu? Yinelenen Sürümler, Döngüler ve Lisans Özeti)",
+  "description": "A zero-dependency Node.js CLI that parses package-lock.json (v1/v2/v3) into a dependency graph and explains why a package is installed, which packages exist in multiple versions, and what the tree looks like.",
+  "features": [
+    "`lockwhy why <paket>[@sürüm]`: kök bağımlılıklardan hedef pakete giden tüm bağımlılık yollarını (BFS/DFS ile) gösterir; en kısa yol vurgulanır",
+    "`lockwhy dupes`: aynı paketin birden fazla sürümle kurulduğu durumları bulur, her sürümü hangi paketlerin çektiğini listeler ve olası tasarruf sayısını raporlar",
+    "`lockwhy stats`: toplam paket sayısı, doğrudan/geçişli oran, maksimum derinlik, en çok bağımlı olunan paketler ve dev/prod/optional ayrımı",
+    "`lockwhy licenses`: lock dosyasındaki lisans alanlarına göre özet tablo; izin verilmeyen lisanslar için `--deny GPL-3.0` ile sıfır olmayan çıkış kodu",
+    "lockfileVersion 1, 2 ve 3 formatlarını ortak bir iç grafik modeline normalize eden ayrıştırıcı katmanı",
+    "Node çözümleme kurallarını taklit eden iç içe `node_modules` yol çözümü (en yakın üst dizinde arama)",
+    "Döngüsel bağımlılık tespiti (Tarjan SCC) ve sonsuz döngüye girmeyen yol sayımı",
+    "Çıktı biçimleri: renkli terminal ağacı, `--json` ve CI dostu çıkış kodları",
+    "Anlaşılır hata yönetimi: bozuk JSON, desteklenmeyen sürüm, bulunamayan paket için net mesajlar ve ayrı çıkış kodları",
+    "`node:test` ile birim ve entegrasyon testleri, `fixtures/` altında küçük sentetik lock dosyaları; harici bağımlılık ve API anahtarı yok"
+  ],
+  "concepts": [
+    "Yönlendirilmiş graf modelleme ve BFS/DFS ile yol bulma",
+    "Tarjan güçlü bağlı bileşen algoritması ile döngü tespiti",
+    "npm lockfile formatları ve Node modül çözümleme algoritması",
+    "Katmanlı mimari: parser, graph, analyzers, renderers, CLI",
+    "Saf fonksiyonlar ve test edilebilirlik (I/O'yu çekirdekten ayırma)",
+    "`util.parseArgs` ile bağımlılıksız CLI tasarımı ve çıkış kodu sözleşmeleri",
+    "`node:test` ve fixture tabanlı test stratejisi",
+    "Üstel yol patlamasını sınırlama (memoization, yol sayısı üst limiti)"
+  ],
+  "stretch_goals": [
+    "`lockwhy diff eski.json yeni.json`: iki lock dosyası arasında eklenen, kaldırılan ve yükseltilen paketleri göster",
+    "yarn.lock ve pnpm-lock.yaml için ek ayrıştırıcılar ekle",
+    "`--format dot` ile Graphviz çıktısı veya Mermaid diyagramı üret",
+    "`lockwhy size`: yerel node_modules boyutunu tarayıp bağımlılık başına disk maliyetini hesapla",
+    "Bilinen zafiyet listesini (yerel JSON) lock ile eşleştirip etkilenen yolları göster",
+    "GitHub Actions örnek iş akışı ile PR'larda yinelenen paket sayısı artarsa başarısız ol"
+  ],
+  "language": "javascript",
+  "category": "cli-arac",
+  "difficulty": 2
+}
