@@ -117,6 +117,7 @@ shared@1.0.0 (prod)
 - **v1 lockfiles** do not record the root project's own dependencies. LockWhy treats top-level packages that nobody else requires as direct dependencies (a heuristic).
 - **Path counting** is exact on acyclic graphs. Inside a cycle it counts the ways of *entering* the cycle (counting is done on the SCC condensation), which keeps it finite.
 - **Path listing** is a DFS over simple paths with pruning and a step budget; `--max-paths` bounds output.
+- **Deep graphs:** Tarjan, path counting and path listing all use explicit stacks instead of recursion, so a very long dependency chain (tested with 20,000 packages) cannot overflow the call stack. The tree renderer (`render.js`) is still recursive, but it only receives the bounded set of printed paths.
 - **License expressions** are evaluated in a simplified way (parentheses ignored).
 - Peer dependencies are included as edges; missing optional/peer dependencies are ignored silently.
 

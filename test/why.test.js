@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { explainWhy, parseSpec } from '../src/analyzers/why.js';
+import { chainFromParents } from '../src/analyzers/paths.js';
 import { PATH_COUNT_CAP } from '../src/constants.js';
 import { PackageNotFoundError, UsageError } from '../src/errors.js';
 import { graphOf, layeredLock, loadFixtureGraph, lockV3 } from '../testkit/helpers.js';
@@ -89,4 +90,33 @@ test('exponential graphs saturate the count and respect the path limit', () => {
   assert.equal(target.totalPaths, PATH_COUNT_CAP);
   assert.equal(target.paths.length, 5);
   assert.equal(target.truncated, true);
+});
+
+test('very deep chains do not overflow the stack in counting or enumeration', () => {
+  const length = 20000;
+  const packages = {};
+  for (let i = 0; i < length; i += 1) {
+    packages[`node_modules/p${i}`] = {
+      version: '1.0.0',
+      dependencies: i < length - 1 ? { [`p${i + 1}`]: '*' } : {},
+    };
+  }
+  const graph = graphOf(lockV3({ p0: '*' }, packages));
+  const [target] = explainWhy(graph, `p${length - 1}`).targets;
+  assert.equal(target.reachable, true);
+  assert.equal(target.totalPaths, 1);
+  assert.equal(target.paths.length, 1);
+  assert.equal(target.paths[0].length, length + 1); // root + chain
+  assert.equal(target.shortestLength, length);
+  assert.equal(target.truncated, false);
+});
+
+test('chainFromParents returns ids from root to target', () => {
+  const parent = new Map([
+    ['', null],
+    ['a', ''],
+    ['b', 'a'],
+  ]);
+  assert.deepEqual(chainFromParents(parent, 'b'), ['', 'a', 'b']);
+  assert.deepEqual(chainFromParents(parent, ''), ['']);
 });
